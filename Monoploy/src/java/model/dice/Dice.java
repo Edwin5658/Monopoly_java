@@ -6,10 +6,10 @@ import java.util.Random;
 
 public class Dice {
     private final Random random = new Random();
-    private final SimpleIntegerProperty dieOneRoll;
-    private final SimpleIntegerProperty dieTwoRoll;
-    private final int dieMinValue = 1;
-    private final int dieMaxValue = 6;
+    private final SimpleIntegerProperty diceOneRoll;
+    private final SimpleIntegerProperty diceTwoRoll;
+    private final int diceMinValue = 1;
+    private final int diceMaxValue = 6;
 
     public Dice() {
         diceOneRoll = new SimpleIntegerProperty(0);
@@ -17,21 +17,21 @@ public class Dice {
     }
 
     public int roll() {
-        diceOneRoll.set(random.nextInt(dieMinValue, dieMaxValue + 1));
-        diceTwoRoll.set(random.nextInt(dieMinValue, dieMaxValue + 1));
+        diceOneRoll.set(random.nextInt(diceMinValue, diceMaxValue + 1));
+        diceTwoRoll.set(random.nextInt(diceMinValue, diceMaxValue + 1));
 
-        return getDieRollTotal();
+        return getDiceRollTotal();
     }
 
-    public SimpleIntegerProperty getDieOneRoll() {
+    public SimpleIntegerProperty getDiceOneRoll() {
         return diceOneRoll;
     }
 
-    public SimpleIntegerProperty getDieTwoRoll() {
+    public SimpleIntegerProperty getDiceTwoRoll() {
         return diceTwoRoll;
     }
 
-    public int getDieRollTotal() {
+    public int getDiceRollTotal() {
         return diceOneRoll.add(diceTwoRoll).intValue();
     }
 
@@ -41,6 +41,6 @@ public class Dice {
 
     @Override
     public String toString() {
-        return diceOneRoll.getValue()+" + "+diceTwoRoll.getValue()+" = "+getDieRollTotal();
+        return diceOneRoll.getValue()+" + "+diceTwoRoll.getValue()+" = "+getDiceRollTotal();
     }
 }
